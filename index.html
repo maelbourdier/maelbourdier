@@ -3,147 +3,252 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Maël — Liens & ressources</title>
+    <title>Maël Bourdier — Liens & ressources</title>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
       body {
         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        background: #232019;
+        background: #16130e;
         color: #ece7dd;
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        padding: 48px 20px 56px;
+        overflow-x: hidden;
       }
-      main { width: 100%; max-width: 460px; }
+      canvas#embers { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+      .glow {
+        position: fixed; z-index: 0; border-radius: 50%; filter: blur(90px);
+        opacity: 0.16; pointer-events: none;
+      }
+      .glow.a { width: 420px; height: 420px; background: #e2a04f; top: -120px; right: -100px; animation: drift 14s ease-in-out infinite alternate; }
+      .glow.b { width: 340px; height: 340px; background: #c2410c; bottom: -80px; left: -120px; animation: drift 18s ease-in-out infinite alternate-reverse; }
+      @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(-60px, 50px); } }
+
+      .wrap { position: relative; z-index: 1; }
+
+      /* ---- HERO ---- */
+      .hero {
+        min-height: 100svh; display: flex; flex-direction: column;
+        justify-content: center; align-items: center; text-align: center;
+        padding: 40px 20px; position: relative;
+      }
+      .kicker {
+        font-size: 12px; font-weight: 700; text-transform: uppercase;
+        letter-spacing: 0.22em; color: #e2a04f; margin-bottom: 18px;
+      }
       h1 {
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 30px; font-weight: 400; letter-spacing: -0.01em;
-        color: #f4efe5;
+        font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+        font-size: clamp(3.2rem, 15vw, 7rem); line-height: 0.95; letter-spacing: -0.02em;
       }
-      .role { margin-top: 6px; font-size: 14px; color: #a39c8e; }
-      .intro { margin-top: 14px; font-size: 15px; line-height: 1.6; color: #cfc8ba; }
+      h1 .outline {
+        display: block; color: transparent;
+        -webkit-text-stroke: 1.5px #e2a04f;
+      }
+      .hero-intro {
+        margin-top: 26px; max-width: 420px; font-size: 15.5px; line-height: 1.65; color: #b3ab9c;
+      }
+      .hero-chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
+      .chip {
+        font-size: 12px; padding: 6px 14px; border-radius: 999px;
+        border: 1px solid #453c2c; color: #cfc5b2;
+      }
+      .scroll-hint {
+        position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+        font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8375;
+        animation: bounce 2.2s ease-in-out infinite;
+      }
+      @keyframes bounce { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
+
+      /* ---- SECTIONS ---- */
+      section { max-width: 640px; margin: 0 auto; padding: 30px 22px 60px; }
+      .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 10px; }
+      .sec-num {
+        font-family: Georgia, serif; font-size: clamp(2.4rem, 8vw, 3.4rem);
+        color: transparent; -webkit-text-stroke: 1px #e2a04f; line-height: 1;
+      }
       h2 {
-        font-size: 14px; font-weight: 800; text-transform: uppercase;
-        letter-spacing: 0.14em; color: #e2a04f;
-        margin: 36px 0 4px; padding-bottom: 8px;
-        border-bottom: 1px solid #453f33;
+        font-family: Georgia, serif; font-weight: 400;
+        font-size: clamp(1.7rem, 6vw, 2.4rem); letter-spacing: -0.01em;
       }
-      .item { padding: 14px 0 12px; border-bottom: 1px solid #38332a; }
-      .item:last-of-type { border-bottom: none; }
-      a.item-link { text-decoration: none; color: inherit; display: block; cursor: pointer; }
-      .item-title {
-        font-size: 16px; font-weight: 600; color: #f4efe5;
-        text-decoration: underline; text-decoration-color: #e2a04f;
-        text-decoration-thickness: 2px; text-underline-offset: 3px;
+      .sec-intro { font-size: 14.5px; line-height: 1.6; color: #a39c8e; margin-bottom: 26px; }
+
+      /* ---- CARDS ---- */
+      a.card, div.card {
+        display: block; text-decoration: none; color: inherit;
+        border: 1px solid #3a332a; border-radius: 18px;
+        background: linear-gradient(160deg, rgba(255, 235, 200, 0.03), rgba(255, 235, 200, 0.005));
+        padding: 20px 22px; margin-bottom: 14px;
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       }
-      .item-title .arrow { color: #e2a04f; font-weight: 700; margin-left: 5px; text-decoration: none; }
-      a.item-link:hover .item-title, a.item-link:active .item-title { color: #e2a04f; }
-      .item-desc { margin-top: 5px; font-size: 13.5px; line-height: 1.5; color: #b3ab9c; }
-      .mention { margin-top: 6px; font-size: 11.5px; color: #8a8375; font-style: italic; }
-      .code-box {
-        margin-top: 9px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      a.card:hover, a.card:active {
+        transform: translateY(-4px); border-color: #e2a04f;
+        box-shadow: 0 14px 40px rgba(226, 160, 79, 0.10);
       }
+      .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+      .card-name { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+      .card-arrow { color: #e2a04f; font-size: 20px; transition: transform 0.25s ease; }
+      a.card:hover .card-arrow { transform: translateX(5px); }
+      .card-desc { margin-top: 6px; font-size: 13.5px; line-height: 1.55; color: #b3ab9c; }
+      .card-desc strong { color: #f0e6d2; font-weight: 600; }
+      .mention { margin-top: 9px; font-size: 11.5px; font-style: italic; color: #8a8375; }
+      .code-box { margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
       .code {
         font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
         font-size: 14px; letter-spacing: 0.06em;
-        background: #2c2820; border: 1px solid #453f33;
-        padding: 6px 10px; border-radius: 6px; color: #f4efe5;
+        background: #241f16; border: 1px solid #453c2c;
+        padding: 7px 12px; border-radius: 8px;
       }
-      button.copy {
-        font-size: 12.5px; padding: 6px 12px; cursor: pointer;
-        background: none; border: 1px solid #55503f; border-radius: 6px;
-        color: #e2a04f;
+      button.copy, a.go {
+        font-size: 12.5px; padding: 7px 14px; cursor: pointer; text-decoration: none;
+        background: none; border: 1px solid #55503f; border-radius: 8px; color: #e2a04f;
+        transition: border-color 0.2s ease;
       }
-      button.copy:hover { border-color: #e2a04f; }
-      a.go {
-        font-size: 12.5px; padding: 6px 12px; text-decoration: none;
-        border: 1px solid #55503f; border-radius: 6px; color: #e2a04f;
-      }
-      a.go:hover { border-color: #e2a04f; }
-      .soon { opacity: 0.55; }
-      .soon-tag { font-size: 11px; color: #e2a04f; letter-spacing: 0.05em; }
+      button.copy:hover, a.go:hover { border-color: #e2a04f; }
+      .card.soon { opacity: 0.55; }
+      .soon-tag { font-size: 11px; color: #e2a04f; letter-spacing: 0.06em; }
+
       footer {
-        margin-top: 40px; font-size: 11.5px; line-height: 1.7;
-        color: #8a8375; text-align: left;
+        max-width: 640px; margin: 0 auto; padding: 10px 22px 60px;
+        font-size: 11.5px; line-height: 1.7; color: #7d766a;
+      }
+
+      /* ---- REVEAL ---- */
+      .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      .reveal.in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal { opacity: 1; transform: none; transition: none; }
+        .glow, .scroll-hint { animation: none; }
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>Maël Bourdier</h1>
-      <p class="role">Ingénieur chef de projet solaire PV — Lyon</p>
-      <p class="intro">Bienvenue. Ici, je regroupe ce que j'utilise et ce que je recommande vraiment : épargne, investissement, développement personnel.</p>
+    <canvas id="embers"></canvas>
+    <div class="glow a"></div>
+    <div class="glow b"></div>
 
-      <h2>Argent &amp; investissement</h2>
-
-      <div class="item">
-        <a class="item-link" href="https://app.tokimo.eu/users/sign_up?referrer_code=Y5NH3KLODG" target="_blank" rel="noopener sponsored">
-          <div class="item-title">Tokimo <span class="arrow">→</span></div>
-          <div class="item-desc">Crowdfunding immobilier régulé AMF, dès 100 €. 1 % offert sur ton premier investissement avec mon lien.</div>
-        </a>
-        <p class="mention">Lien de parrainage : je perçois une commission si tu t'inscris.</p>
-      </div>
-
-      <div class="item">
-        <div class="item-title" style="text-decoration:none">Fortuneo</div>
-        <div class="item-desc">Ma banque en ligne et mon PEA. À l'inscription, entre mon code de parrainage :</div>
-        <div class="code-box">
-          <span class="code">13818991</span>
-          <button class="copy" onclick="copierCode()">Copier</button>
-          <a class="go" href="https://www.fortuneo.fr" target="_blank" rel="noopener sponsored">Ouvrir fortuneo.fr →</a>
+    <div class="wrap">
+      <header class="hero">
+        <p class="kicker">Ingénieur chef de projet solaire PV · Lyon</p>
+        <h1>Maël<span class="outline">Bourdier</span></h1>
+        <p class="hero-intro">Bienvenue. Ici, je regroupe ce que j'utilise et ce que je recommande vraiment : épargne, investissement, développement personnel.</p>
+        <div class="hero-chips">
+          <span class="chip">Épargne &amp; investissement</span>
+          <span class="chip">Développement perso</span>
+          <span class="chip">Outils du quotidien</span>
         </div>
-        <p class="mention">Code de parrainage : je reçois un avantage si tu l'utilises.</p>
-      </div>
+        <p class="scroll-hint">Découvrir ↓</p>
+      </header>
 
-      <div class="item">
-        <a class="item-link" href="https://refnocode.trade.re/2c3m8m60" target="_blank" rel="noopener sponsored">
-          <div class="item-title">Trade Republic <span class="arrow">→</span></div>
-          <div class="item-desc">Courtier en ligne : actions, ETF et épargne rémunérée. Bonus de bienvenue via mon lien d'invitation.</div>
+      <section>
+        <div class="sec-head reveal"><span class="sec-num">01</span><h2>Argent &amp; investissement</h2></div>
+        <p class="sec-intro reveal">Les plateformes que j'utilise pour épargner et investir. Produits régulés, mais investir comporte toujours un risque de perte en capital.</p>
+
+        <a class="card reveal" href="https://app.tokimo.eu/users/sign_up?referrer_code=Y5NH3KLODG" target="_blank" rel="noopener sponsored">
+          <div class="card-top"><span class="card-name">Tokimo</span><span class="card-arrow">→</span></div>
+          <div class="card-desc">Crowdfunding immobilier régulé AMF, dès 100 €. <strong>1 % offert</strong> sur ton premier investissement avec mon lien.</div>
+          <p class="mention">Lien de parrainage : je perçois une commission si tu t'inscris.</p>
         </a>
-        <p class="mention">Lien de parrainage : je perçois une commission si tu t'abonnes.</p>
-      </div>
 
-      <div class="item">
-        <a class="item-link" href="https://linxea.mention-me.com/m/wa/eq3ru-b1454bba33" target="_blank" rel="noopener sponsored">
-          <div class="item-title">Linxea <span class="arrow">→</span></div>
-          <div class="item-desc">Assurance-vie et PER, frais bas. 50 € en carte cadeau pour toi au premier contrat — et la même chose pour moi. Tout le monde y gagne.</div>
+        <div class="card reveal">
+          <div class="card-top"><span class="card-name">Fortuneo</span></div>
+          <div class="card-desc">Ma banque en ligne et mon PEA. À l'inscription, entre mon code de parrainage :</div>
+          <div class="code-box">
+            <span class="code">13818991</span>
+            <button class="copy" onclick="copierCode()">Copier</button>
+            <a class="go" href="https://www.fortuneo.fr" target="_blank" rel="noopener sponsored">Ouvrir fortuneo.fr →</a>
+          </div>
+          <p class="mention">Code de parrainage : je reçois un avantage si tu l'utilises.</p>
+        </div>
+
+        <a class="card reveal" href="https://refnocode.trade.re/2c3m8m60" target="_blank" rel="noopener sponsored">
+          <div class="card-top"><span class="card-name">Trade Republic</span><span class="card-arrow">→</span></div>
+          <div class="card-desc">Courtier en ligne : actions, ETF et épargne rémunérée. <strong>Bonus de bienvenue</strong> via mon lien d'invitation.</div>
+          <p class="mention">Lien de parrainage : je perçois une commission si tu t'abonnes.</p>
         </a>
-        <p class="mention">Lien de parrainage : je reçois le même avantage que toi.</p>
-      </div>
 
-      <div class="item">
-        <a class="item-link" href="https://team-planet.com/?ref=Z_nnRYbYudI" target="_blank" rel="noopener">
-          <div class="item-title">Team for the Planet <span class="arrow">→</span></div>
-          <div class="item-desc">Le réseau d'actionnaires citoyens qui finance des innovations contre les gaz à effet de serre. J'en suis.</div>
+        <a class="card reveal" href="https://linxea.mention-me.com/m/wa/eq3ru-b1454bba33" target="_blank" rel="noopener sponsored">
+          <div class="card-top"><span class="card-name">Linxea</span><span class="card-arrow">→</span></div>
+          <div class="card-desc">Assurance-vie et PER, frais bas. <strong>50 € en carte cadeau</strong> pour toi au premier contrat — et la même chose pour moi. Tout le monde y gagne.</div>
+          <p class="mention">Lien de parrainage : je reçois le même avantage que toi.</p>
         </a>
-        <p class="mention">Lien de parrainage : aucun avantage financier pour moi.</p>
-      </div>
 
-      <h2>Développement personnel</h2>
-
-      <div class="item">
-        <a class="item-link" href="https://app.paradox.io/pass/pxr_GC4TtEn2" target="_blank" rel="noopener sponsored">
-          <div class="item-title">Paradox <span class="arrow">→</span></div>
-          <div class="item-desc">Je suis client. Avec mon lien : 30 jours offerts sur Paradox OS, accès complet, sans engagement.</div>
+        <a class="card reveal" href="https://team-planet.com/?ref=Z_nnRYbYudI" target="_blank" rel="noopener">
+          <div class="card-top"><span class="card-name">Team for the Planet</span><span class="card-arrow">→</span></div>
+          <div class="card-desc">Le réseau d'actionnaires citoyens qui finance des innovations contre les gaz à effet de serre. J'en suis.</div>
+          <p class="mention">Lien de parrainage : aucun avantage financier pour moi.</p>
         </a>
-        <p class="mention">Lien de parrainage : je reçois 100 € si tu t'abonnes après l'essai.</p>
-      </div>
+      </section>
 
-      <h2>Ressources</h2>
+      <section>
+        <div class="sec-head reveal"><span class="sec-num">02</span><h2>Développement personnel</h2></div>
+        <p class="sec-intro reveal">Travailler sur soi, avancer un peu chaque jour.</p>
 
-      <div class="item soon">
-        <div class="item-title" style="text-decoration:none">Mon tableau de suivi de budget <span class="soon-tag">— bientôt</span></div>
-        <div class="item-desc">Celui que j'utilise chaque mois pour piloter mes finances. Bientôt en téléchargement ici.</div>
-      </div>
+        <a class="card reveal" href="https://app.paradox.io/pass/pxr_GC4TtEn2" target="_blank" rel="noopener sponsored">
+          <div class="card-top"><span class="card-name">Paradox</span><span class="card-arrow">→</span></div>
+          <div class="card-desc">Je suis client. Avec mon lien : <strong>30 jours offerts</strong> sur Paradox OS, accès complet, sans engagement.</div>
+          <p class="mention">Lien de parrainage : je reçois 100 € si tu t'abonnes après l'essai.</p>
+        </a>
+      </section>
+
+      <section>
+        <div class="sec-head reveal"><span class="sec-num">03</span><h2>Ressources</h2></div>
+
+        <div class="card soon reveal">
+          <div class="card-top"><span class="card-name">Mon tableau de suivi de budget</span><span class="soon-tag">— bientôt</span></div>
+          <div class="card-desc">Celui que j'utilise chaque mois pour piloter mes finances. Bientôt en téléchargement ici.</div>
+        </div>
+      </section>
 
       <footer>
         Les liens marqués « parrainage » sont des liens affiliés : si tu t'inscris via ces liens ou avec mon code, je perçois une commission ou un avantage, sans surcoût pour toi.<br />
         Investir comporte des risques : le capital n'est pas garanti. Cette page ne constitue pas un conseil en investissement.<br /><br />
         © 2026 Maël Bourdier
       </footer>
-    </main>
+    </div>
+
     <script>
+      /* Braises ambrées en fond */
+      (function () {
+        var c = document.getElementById("embers");
+        var ctx = c.getContext("2d");
+        var parts = [];
+        function resize() { c.width = innerWidth; c.height = innerHeight; }
+        addEventListener("resize", resize); resize();
+        for (var i = 0; i < 35; i++) {
+          parts.push({
+            x: Math.random() * innerWidth,
+            y: Math.random() * innerHeight,
+            r: Math.random() * 2 + 0.6,
+            s: Math.random() * 0.35 + 0.12,
+            o: Math.random() * 0.35 + 0.08,
+            w: Math.random() * 0.6 - 0.3
+          });
+        }
+        function tick() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          for (var i = 0; i < parts.length; i++) {
+            var p = parts[i];
+            p.y -= p.s; p.x += p.w;
+            if (p.y < -8) { p.y = c.height + 8; p.x = Math.random() * c.width; }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, 6.283);
+            ctx.fillStyle = "rgba(226, 160, 79, " + p.o + ")";
+            ctx.fill();
+          }
+          requestAnimationFrame(tick);
+        }
+        tick();
+      })();
+
+      /* Apparition au scroll */
+      (function () {
+        var els = document.querySelectorAll(".reveal");
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); }
+          });
+        }, { threshold: 0.12 });
+        els.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 60 + "ms"; obs.observe(el); });
+      })();
+
       function copierCode() {
         var code = "13818991";
         var btn = document.querySelector("button.copy");
