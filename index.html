@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#16130e" />
     <title>Maël Bourdier — Liens & ressources</title>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -41,6 +42,7 @@
       h1 .outline {
         display: block; color: transparent;
         -webkit-text-stroke: 1.5px #e2a04f;
+        -webkit-text-fill-color: transparent;
       }
       .hero-intro {
         margin-top: 26px; max-width: 420px; font-size: 15.5px; line-height: 1.65; color: #b3ab9c;
@@ -49,7 +51,11 @@
       .chip {
         font-size: 12px; padding: 6px 14px; border-radius: 999px;
         border: 1px solid #453c2c; color: #cfc5b2;
+        text-decoration: none; cursor: pointer;
+        transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
       }
+      .chip:hover { border-color: #e2a04f; color: #e2a04f; transform: translateY(-2px); }
+      section { scroll-margin-top: 24px; }
       .scroll-hint {
         position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
         font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8375;
@@ -110,8 +116,23 @@
         font-size: 11.5px; line-height: 1.7; color: #7d766a;
       }
 
+      /* ---- MOBILE ---- */
+      @media (max-width: 560px) {
+        .hero { padding: 32px 18px; }
+        .hero-intro { font-size: 14.5px; }
+        .hero-chips { gap: 8px; }
+        .chip { font-size: 11.5px; padding: 6px 11px; }
+        section { padding: 24px 18px 48px; }
+        .sec-head { gap: 12px; }
+        a.card, div.card { padding: 17px 18px; border-radius: 15px; }
+        .card-name { font-size: 17.5px; }
+        .card-desc { font-size: 13px; }
+        .code-box { gap: 8px; }
+        footer { padding: 10px 18px 48px; }
+      }
+
       /* ---- REVEAL ---- */
-      .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      .reveal { opacity: 0; transform: translateY(44px); transition: opacity 0.85s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1); }
       .reveal.in { opacity: 1; transform: none; }
       @media (prefers-reduced-motion: reduce) {
         .reveal { opacity: 1; transform: none; transition: none; }
@@ -130,14 +151,14 @@
         <h1>Maël<span class="outline">Bourdier</span></h1>
         <p class="hero-intro">Bienvenue. Ici, je regroupe ce que j'utilise et ce que je recommande vraiment : épargne, investissement, développement personnel.</p>
         <div class="hero-chips">
-          <span class="chip">Épargne &amp; investissement</span>
-          <span class="chip">Développement perso</span>
-          <span class="chip">Outils du quotidien</span>
+          <a class="chip" href="#argent">Épargne &amp; investissement</a>
+          <a class="chip" href="#devperso">Développement perso</a>
+          <a class="chip" href="#ressources">Outils du quotidien</a>
         </div>
         <p class="scroll-hint">Découvrir ↓</p>
       </header>
 
-      <section>
+      <section id="argent">
         <div class="sec-head reveal"><span class="sec-num">01</span><h2>Argent &amp; investissement</h2></div>
         <p class="sec-intro reveal">Les plateformes que j'utilise pour épargner et investir. Produits régulés, mais investir comporte toujours un risque de perte en capital.</p>
 
@@ -177,7 +198,7 @@
         </a>
       </section>
 
-      <section>
+      <section id="devperso">
         <div class="sec-head reveal"><span class="sec-num">02</span><h2>Développement personnel</h2></div>
         <p class="sec-intro reveal">Travailler sur soi, avancer un peu chaque jour.</p>
 
@@ -188,7 +209,7 @@
         </a>
       </section>
 
-      <section>
+      <section id="ressources">
         <div class="sec-head reveal"><span class="sec-num">03</span><h2>Ressources</h2></div>
 
         <div class="card soon reveal">
@@ -212,7 +233,8 @@
         var parts = [];
         function resize() { c.width = innerWidth; c.height = innerHeight; }
         addEventListener("resize", resize); resize();
-        for (var i = 0; i < 35; i++) {
+        var nb = innerWidth < 600 ? 22 : 35;
+        for (var i = 0; i < nb; i++) {
           parts.push({
             x: Math.random() * innerWidth,
             y: Math.random() * innerHeight,
@@ -241,12 +263,16 @@
       /* Apparition au scroll */
       (function () {
         var els = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window)) {
+          els.forEach(function (el) { el.classList.add("in"); });
+          return;
+        }
         var obs = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
             if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); }
           });
         }, { threshold: 0.12 });
-        els.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 60 + "ms"; obs.observe(el); });
+        els.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 130 + "ms"; obs.observe(el); });
       })();
 
       function copierCode() {
