@@ -30,7 +30,7 @@
       .hero {
         min-height: 100svh; display: flex; flex-direction: column;
         justify-content: center; align-items: center; text-align: center;
-        padding: 40px 20px; position: relative;
+        padding: 96px 20px 40px; position: relative;
       }
       .kicker {
         font-size: 12px; font-weight: 700; text-transform: uppercase;
@@ -56,7 +56,7 @@
         transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
       }
       .chip:hover { border-color: #e2a04f; color: #e2a04f; transform: translateY(-2px); }
-      section { scroll-margin-top: 24px; }
+      section { scroll-margin-top: 76px; }
       .scroll-hint {
         position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
         font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8375;
@@ -112,6 +112,33 @@
       .card.soon { opacity: 0.55; }
       .soon-tag { font-size: 11px; color: #e2a04f; letter-spacing: 0.06em; }
 
+      /* ---- NAV FIXE ---- */
+      nav {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 14px 22px;
+        background: rgba(22, 19, 14, 0.72);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid #2e2921;
+      }
+      .nav-name {
+        font-family: Georgia, serif; font-size: 16px; color: #f4efe5;
+        text-decoration: none;
+      }
+      .nav-name span { color: #e2a04f; }
+      .nav-links { display: flex; gap: 18px; }
+      .nav-links a {
+        font-size: 12.5px; color: #a39c8e; text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      .nav-links a:hover { color: #e2a04f; }
+      #spot {
+        position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 25%), rgba(226, 160, 79, 0.07), transparent 55%);
+      }
+      @media (pointer: coarse) { #spot { display: none; } }
+
       footer {
         max-width: 640px; margin: 0 auto; padding: 10px 22px 60px;
         font-size: 11.5px; line-height: 1.7; color: #7d766a;
@@ -119,7 +146,11 @@
 
       /* ---- MOBILE ---- */
       @media (max-width: 560px) {
-        .hero { padding: 32px 18px; }
+        nav { padding: 12px 16px; }
+        .nav-name { font-size: 14.5px; }
+        .nav-links { gap: 12px; }
+        .nav-links a { font-size: 11.5px; }
+        .hero { padding: 84px 18px 32px; }
         .hero-intro { font-size: 14.5px; }
         .hero-chips { gap: 8px; }
         .chip { font-size: 11.5px; padding: 6px 11px; }
@@ -145,9 +176,19 @@
     <canvas id="embers"></canvas>
     <div class="glow a"></div>
     <div class="glow b"></div>
+    <div id="spot"></div>
+
+    <nav>
+      <a class="nav-name" href="#top">Maël <span>Bourdier</span></a>
+      <div class="nav-links">
+        <a href="#argent">Argent</a>
+        <a href="#devperso">Dév. perso</a>
+        <a href="#ressources">Ressources</a>
+      </div>
+    </nav>
 
     <div class="wrap">
-      <header class="hero">
+      <header class="hero" id="top">
         <p class="kicker">Ingénieur chef de projet solaire PV · Lyon</p>
         <h1>Maël<span class="outline">Bourdier</span></h1>
         <p class="hero-intro">Bienvenue. Ici, je regroupe ce que j'utilise et ce que je recommande vraiment : épargne, investissement, développement personnel.</p>
@@ -274,6 +315,16 @@
           });
         }, { threshold: 0.12 });
         els.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 130 + "ms"; obs.observe(el); });
+      })();
+
+      /* Halo qui suit la souris */
+      (function () {
+        if (!window.matchMedia || !matchMedia("(pointer: fine)").matches) return;
+        var spot = document.getElementById("spot");
+        addEventListener("mousemove", function (e) {
+          spot.style.setProperty("--mx", e.clientX + "px");
+          spot.style.setProperty("--my", e.clientY + "px");
+        });
       })();
 
       function copierCode() {
