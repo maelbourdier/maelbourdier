@@ -23,6 +23,43 @@
       .glow.a { width: 420px; height: 420px; background: #e2a04f; top: -120px; right: -100px; animation: drift 14s ease-in-out infinite alternate; }
       .glow.b { width: 340px; height: 340px; background: #c2410c; bottom: -80px; left: -120px; animation: drift 18s ease-in-out infinite alternate-reverse; }
       @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(-60px, 50px); } }
+      #spot {
+        position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 25%), rgba(226, 160, 79, 0.07), transparent 55%);
+      }
+      @media (pointer: coarse) { #spot { display: none; } }
+
+      /* ---- NAV FIXE ---- */
+      nav {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+        background: rgba(22, 19, 14, 0.72);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid #2e2921;
+      }
+      .nav-inner {
+        max-width: 640px; margin: 0 auto;
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 14px 22px;
+      }
+      .nav-name {
+        font-family: Georgia, serif; font-size: 16px; color: #f4efe5;
+        text-decoration: none; white-space: nowrap;
+      }
+      .nav-name span { color: #e2a04f; }
+      .nav-right { display: flex; align-items: center; gap: 16px; }
+      .nav-links { display: flex; gap: 18px; }
+      .nav-links a {
+        font-size: 12.5px; color: #a39c8e; text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      .nav-links a:hover { color: #e2a04f; }
+      button.lang {
+        font-size: 11.5px; padding: 4px 10px; cursor: pointer;
+        background: none; border: 1px solid #55503f; border-radius: 999px;
+        color: #a39c8e; transition: border-color 0.2s ease, color 0.2s ease;
+      }
+      button.lang:hover { border-color: #e2a04f; color: #e2a04f; }
 
       .wrap { position: relative; z-index: 1; }
 
@@ -112,42 +149,24 @@
       .card.soon { opacity: 0.55; }
       .soon-tag { font-size: 11px; color: #e2a04f; letter-spacing: 0.06em; }
 
-      /* ---- NAV FIXE ---- */
-      nav {
-        position: fixed; top: 0; left: 0; right: 0; z-index: 10;
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 14px 22px;
-        background: rgba(22, 19, 14, 0.72);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border-bottom: 1px solid #2e2921;
-      }
-      .nav-name {
-        font-family: Georgia, serif; font-size: 16px; color: #f4efe5;
-        text-decoration: none;
-      }
-      .nav-name span { color: #e2a04f; }
-      .nav-links { display: flex; gap: 18px; }
-      .nav-links a {
-        font-size: 12.5px; color: #a39c8e; text-decoration: none;
-        transition: color 0.2s ease;
-      }
-      .nav-links a:hover { color: #e2a04f; }
-      #spot {
-        position: fixed; inset: 0; z-index: 0; pointer-events: none;
-        background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 25%), rgba(226, 160, 79, 0.07), transparent 55%);
-      }
-      @media (pointer: coarse) { #spot { display: none; } }
-
       footer {
         max-width: 640px; margin: 0 auto; padding: 10px 22px 60px;
         font-size: 11.5px; line-height: 1.7; color: #7d766a;
       }
 
+      /* ---- REVEAL ---- */
+      .reveal { opacity: 0; transform: translateY(44px); transition: opacity 0.85s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1); }
+      .reveal.in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal { opacity: 1; transform: none; transition: none; }
+        .glow, .scroll-hint { animation: none; }
+      }
+
       /* ---- MOBILE ---- */
       @media (max-width: 560px) {
-        nav { padding: 12px 16px; }
+        .nav-inner { padding: 12px 16px; }
         .nav-name { font-size: 14.5px; }
+        .nav-right { gap: 10px; }
         .nav-links { gap: 12px; }
         .nav-links a { font-size: 11.5px; }
         .hero { padding: 84px 18px 32px; }
@@ -162,14 +181,6 @@
         .code-box { gap: 8px; }
         footer { padding: 10px 18px 48px; }
       }
-
-      /* ---- REVEAL ---- */
-      .reveal { opacity: 0; transform: translateY(44px); transition: opacity 0.85s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1); }
-      .reveal.in { opacity: 1; transform: none; }
-      @media (prefers-reduced-motion: reduce) {
-        .reveal { opacity: 1; transform: none; transition: none; }
-        .glow, .scroll-hint { animation: none; }
-      }
     </style>
   </head>
   <body>
@@ -179,90 +190,95 @@
     <div id="spot"></div>
 
     <nav>
-      <a class="nav-name" href="#top">Maël <span>Bourdier</span></a>
-      <div class="nav-links">
-        <a href="#argent">Argent</a>
-        <a href="#devperso">Dév. perso</a>
-        <a href="#ressources">Ressources</a>
+      <div class="nav-inner">
+        <a class="nav-name" href="#top">Maël <span>Bourdier</span></a>
+        <div class="nav-right">
+          <div class="nav-links">
+            <a href="#argent" data-en="Money">Argent</a>
+            <a href="#devperso" data-en="Personal dev">Dév. perso</a>
+            <a href="#ressources" data-en="Resources">Ressources</a>
+          </div>
+          <button class="lang" onclick="toggleLang()" title="Switch to English">EN</button>
+        </div>
       </div>
     </nav>
 
     <div class="wrap">
       <header class="hero" id="top">
-        <p class="kicker">Ingénieur chef de projet solaire PV · Lyon</p>
+        <p class="kicker" data-en="Solar PV Project Engineer · Lyon">Ingénieur chef de projet solaire PV · Lyon</p>
         <h1>Maël<span class="outline">Bourdier</span></h1>
-        <p class="hero-intro">Bienvenue. Ici, je regroupe ce que j'utilise et ce que je recommande vraiment : épargne, investissement, développement personnel.</p>
+        <p class="hero-intro" data-en="Welcome. Here I gather what I use and what I genuinely recommend: savings, investing, personal development.">Bienvenue. Ici, je regroupe ce que j'utilise et ce que je recommande vraiment : épargne, investissement, développement personnel.</p>
         <div class="hero-chips">
-          <a class="chip" href="#argent">Épargne &amp; investissement</a>
-          <a class="chip" href="#devperso">Développement perso</a>
-          <a class="chip" href="#ressources">Outils du quotidien</a>
+          <a class="chip" href="#argent" data-en="Savings &amp; investing">Épargne &amp; investissement</a>
+          <a class="chip" href="#devperso" data-en="Personal development">Développement perso</a>
+          <a class="chip" href="#ressources" data-en="Everyday tools">Outils du quotidien</a>
         </div>
-        <p class="scroll-hint">Découvrir ↓</p>
+        <p class="scroll-hint" data-en="Discover ↓">Découvrir ↓</p>
       </header>
 
       <section id="argent">
-        <div class="sec-head reveal"><span class="sec-num">01</span><h2>Argent &amp; investissement</h2></div>
-        <p class="sec-intro reveal">Les plateformes que j'utilise pour épargner et investir. Produits régulés, mais investir comporte toujours un risque de perte en capital.</p>
+        <div class="sec-head reveal"><span class="sec-num">01</span><h2 data-en="Money &amp; investing">Argent &amp; investissement</h2></div>
+        <p class="sec-intro reveal" data-en="The platforms I use to save and invest. Regulated products, but investing always carries a risk of capital loss.">Les plateformes que j'utilise pour épargner et investir. Produits régulés, mais investir comporte toujours un risque de perte en capital.</p>
 
         <a class="card reveal" href="https://app.tokimo.eu/users/sign_up?referrer_code=Y5NH3KLODG" target="_blank" rel="noopener sponsored">
           <div class="card-top"><span class="card-name">Tokimo</span><span class="card-arrow">→</span></div>
-          <div class="card-desc">Crowdfunding immobilier régulé AMF, dès 100 €. <strong>1 % offert</strong> sur ton premier investissement avec mon lien.</div>
-          <p class="mention">Lien de parrainage : je perçois une commission si tu t'inscris.</p>
+          <div class="card-desc" data-en="AMF-regulated real estate crowdfunding, from €100. <strong>1% off</strong> your first investment with my link.">Crowdfunding immobilier régulé AMF, dès 100 €. <strong>1 % offert</strong> sur ton premier investissement avec mon lien.</div>
+          <p class="mention" data-en="Referral link: I earn a commission if you sign up.">Lien de parrainage : je perçois une commission si tu t'inscris.</p>
         </a>
 
         <div class="card reveal">
           <div class="card-top"><span class="card-name">Fortuneo</span></div>
-          <div class="card-desc">Ma banque en ligne et mon PEA. À l'inscription, entre mon code de parrainage :</div>
+          <div class="card-desc" data-en="My online bank and my stock savings plan (PEA). At sign-up, enter my referral code:">Ma banque en ligne et mon PEA. À l'inscription, entre mon code de parrainage :</div>
           <div class="code-box">
             <span class="code">13818991</span>
-            <button class="copy" onclick="copierCode()">Copier</button>
-            <a class="go" href="https://www.fortuneo.fr" target="_blank" rel="noopener sponsored">Ouvrir fortuneo.fr →</a>
+            <button class="copy" onclick="copierCode()" data-en="Copy">Copier</button>
+            <a class="go" href="https://www.fortuneo.fr" target="_blank" rel="noopener sponsored" data-en="Open fortuneo.fr →">Ouvrir fortuneo.fr →</a>
           </div>
-          <p class="mention">Code de parrainage : je reçois un avantage si tu l'utilises.</p>
+          <p class="mention" data-en="Referral code: I receive a benefit if you use it.">Code de parrainage : je reçois un avantage si tu l'utilises.</p>
         </div>
 
         <a class="card reveal" href="https://refnocode.trade.re/2c3m8m60" target="_blank" rel="noopener sponsored">
           <div class="card-top"><span class="card-name">Trade Republic</span><span class="card-arrow">→</span></div>
-          <div class="card-desc">Courtier en ligne : actions, ETF et épargne rémunérée. <strong>Bonus de bienvenue</strong> via mon lien d'invitation.</div>
-          <p class="mention">Lien de parrainage : je perçois une commission si tu t'abonnes.</p>
+          <div class="card-desc" data-en="Online broker: stocks, ETFs and interest-bearing savings. <strong>Welcome bonus</strong> via my invite link.">Courtier en ligne : actions, ETF et épargne rémunérée. <strong>Bonus de bienvenue</strong> via mon lien d'invitation.</div>
+          <p class="mention" data-en="Referral link: I earn a commission if you subscribe.">Lien de parrainage : je perçois une commission si tu t'abonnes.</p>
         </a>
 
         <a class="card reveal" href="https://linxea.mention-me.com/m/wa/eq3ru-b1454bba33" target="_blank" rel="noopener sponsored">
           <div class="card-top"><span class="card-name">Linxea</span><span class="card-arrow">→</span></div>
-          <div class="card-desc">Assurance-vie et PER, frais bas. <strong>50 € en carte cadeau</strong> pour toi au premier contrat — et la même chose pour moi. Tout le monde y gagne.</div>
-          <p class="mention">Lien de parrainage : je reçois le même avantage que toi.</p>
+          <div class="card-desc" data-en="Life insurance and retirement plans (PER), low fees. <strong>€50 gift card</strong> for you on your first contract — and the same for me. Everyone wins.">Assurance-vie et PER, frais bas. <strong>50 € en carte cadeau</strong> pour toi au premier contrat — et la même chose pour moi. Tout le monde y gagne.</div>
+          <p class="mention" data-en="Referral link: I receive the same benefit as you.">Lien de parrainage : je reçois le même avantage que toi.</p>
         </a>
 
         <a class="card reveal" href="https://team-planet.com/?ref=Z_nnRYbYudI" target="_blank" rel="noopener">
           <div class="card-top"><span class="card-name">Team for the Planet</span><span class="card-arrow">→</span></div>
-          <div class="card-desc">Le réseau d'actionnaires citoyens qui finance des innovations contre les gaz à effet de serre. J'en suis.</div>
-          <p class="mention">Lien de parrainage : aucun avantage financier pour moi.</p>
+          <div class="card-desc" data-en="The citizen shareholders' network funding innovations against greenhouse gases. I'm one of them.">Le réseau d'actionnaires citoyens qui finance des innovations contre les gaz à effet de serre. J'en suis.</div>
+          <p class="mention" data-en="Referral link: no financial benefit for me.">Lien de parrainage : aucun avantage financier pour moi.</p>
         </a>
       </section>
 
       <section id="devperso">
-        <div class="sec-head reveal"><span class="sec-num">02</span><h2>Développement personnel</h2></div>
-        <p class="sec-intro reveal">Travailler sur soi, avancer un peu chaque jour.</p>
+        <div class="sec-head reveal"><span class="sec-num">02</span><h2 data-en="Personal development">Développement personnel</h2></div>
+        <p class="sec-intro reveal" data-en="Working on yourself, moving forward a little every day.">Travailler sur soi, avancer un peu chaque jour.</p>
 
         <a class="card reveal" href="https://app.paradox.io/pass/pxr_GC4TtEn2" target="_blank" rel="noopener sponsored">
           <div class="card-top"><span class="card-name">Paradox</span><span class="card-arrow">→</span></div>
-          <div class="card-desc">Je suis client. Avec mon lien : <strong>30 jours offerts</strong> sur Paradox OS, accès complet, sans engagement.</div>
-          <p class="mention">Lien de parrainage : je reçois 100 € si tu t'abonnes après l'essai.</p>
+          <div class="card-desc" data-en="I'm a customer. With my link: <strong>30 days free</strong> on Paradox OS, full access, no commitment.">Je suis client. Avec mon lien : <strong>30 jours offerts</strong> sur Paradox OS, accès complet, sans engagement.</div>
+          <p class="mention" data-en="Referral link: I get €100 if you subscribe after the trial.">Lien de parrainage : je reçois 100 € si tu t'abonnes après l'essai.</p>
         </a>
       </section>
 
       <section id="ressources">
-        <div class="sec-head reveal"><span class="sec-num">03</span><h2>Ressources</h2></div>
+        <div class="sec-head reveal"><span class="sec-num">03</span><h2 data-en="Resources">Ressources</h2></div>
 
         <div class="card soon reveal">
-          <div class="card-top"><span class="card-name">Mon tableau de suivi de budget</span><span class="soon-tag">— bientôt</span></div>
-          <div class="card-desc">Celui que j'utilise chaque mois pour piloter mes finances. Bientôt en téléchargement ici.</div>
+          <div class="card-top"><span class="card-name" data-en="My budget tracking spreadsheet">Mon tableau de suivi de budget</span><span class="soon-tag" data-en="— coming soon">— bientôt</span></div>
+          <div class="card-desc" data-en="The one I use every month to manage my finances. Available here soon.">Celui que j'utilise chaque mois pour piloter mes finances. Bientôt en téléchargement ici.</div>
         </div>
       </section>
 
       <footer>
-        Les liens marqués « parrainage » sont des liens affiliés : si tu t'inscris via ces liens ou avec mon code, je perçois une commission ou un avantage, sans surcoût pour toi.<br />
-        Investir comporte des risques : le capital n'est pas garanti. Cette page ne constitue pas un conseil en investissement.<br /><br />
+        <span data-en="Links marked &quot;referral&quot; are affiliate links: if you sign up through these links or with my code, I earn a commission or benefit, at no extra cost to you.">Les liens marqués « parrainage » sont des liens affiliés : si tu t'inscris via ces liens ou avec mon code, je perçois une commission ou un avantage, sans surcoût pour toi.</span><br />
+        <span data-en="Investing involves risks: capital is not guaranteed. This page is not investment advice.">Investir comporte des risques : le capital n'est pas garanti. Cette page ne constitue pas un conseil en investissement.</span><br /><br />
         © 2026 Maël Bourdier
       </footer>
     </div>
@@ -302,7 +318,7 @@
         tick();
       })();
 
-      /* Apparition au scroll */
+      /* Apparition au scroll (rejoue à chaque passage) */
       (function () {
         var els = document.querySelectorAll(".reveal");
         if (!("IntersectionObserver" in window)) {
@@ -311,7 +327,7 @@
         }
         var obs = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); }
+            e.target.classList.toggle("in", e.isIntersecting);
           });
         }, { threshold: 0.12 });
         els.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 130 + "ms"; obs.observe(el); });
@@ -327,13 +343,29 @@
         });
       })();
 
+      /* Bilingue FR / EN */
+      var lang = "fr";
+      function toggleLang() {
+        lang = lang === "fr" ? "en" : "fr";
+        document.querySelectorAll("[data-en]").forEach(function (el) {
+          if (el.dataset.fr === undefined) el.dataset.fr = el.innerHTML;
+          el.innerHTML = lang === "en" ? el.dataset.en : el.dataset.fr;
+        });
+        var btn = document.querySelector("button.lang");
+        btn.textContent = lang === "fr" ? "EN" : "FR";
+        btn.title = lang === "fr" ? "Switch to English" : "Repasser en français";
+        document.documentElement.lang = lang;
+      }
+
       function copierCode() {
         var code = "13818991";
         var btn = document.querySelector("button.copy");
+        var ok = lang === "en" ? "Copied ✓" : "Copié ✓";
+        var base = lang === "en" ? "Copy" : "Copier";
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(code).then(function () {
-            btn.textContent = "Copié ✓";
-            setTimeout(function () { btn.textContent = "Copier"; }, 2500);
+            btn.textContent = ok;
+            setTimeout(function () { btn.textContent = base; }, 2500);
           });
         } else {
           var input = document.createElement("input");
@@ -342,8 +374,8 @@
           input.select();
           document.execCommand("copy");
           document.body.removeChild(input);
-          btn.textContent = "Copié ✓";
-          setTimeout(function () { btn.textContent = "Copier"; }, 2500);
+          btn.textContent = ok;
+          setTimeout(function () { btn.textContent = base; }, 2500);
         }
       }
     </script>
