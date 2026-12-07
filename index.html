@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maël — Liens & ressources</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --card-hover: #273549;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-2: #4ade80;
+        --border: #334155;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        padding: 32px 16px 48px;
+      }
+      main { width: 100%; max-width: 480px; }
+      header { text-align: center; margin-bottom: 8px; }
+      .avatar {
+        width: 76px; height: 76px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        display: flex; align-items: center; justify-content: center;
+        font-size: 26px; font-weight: 700; color: #0f172a;
+        margin: 0 auto 12px;
+      }
+      h1 { font-size: 22px; margin-bottom: 6px; }
+      .role { color: var(--muted); font-size: 14px; line-height: 1.55; }
+      h2 {
+        font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+        color: var(--muted); margin: 28px 0 8px;
+      }
+      .section-intro { font-size: 13.5px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+      a.card, div.card {
+        display: block; text-decoration: none; color: var(--text);
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+      a.card:hover { background: var(--card-hover); transform: translateY(-1px); }
+      .card-title { font-weight: 600; font-size: 16px; margin-bottom: 3px; }
+      .card-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+      .card-desc strong { color: var(--text); }
+      .badge {
+        display: inline-block; margin-top: 8px; padding: 3px 9px;
+        font-size: 11px; border-radius: 999px;
+        background: rgba(56, 189, 248, 0.12); color: var(--accent);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+      }
+      .badge.green {
+        background: rgba(74, 222, 128, 0.10); color: var(--accent-2);
+        border-color: rgba(74, 222, 128, 0.35);
+      }
+      .badge.neutral {
+        background: rgba(148, 163, 184, 0.10); color: var(--muted);
+        border-color: var(--border);
+      }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .btn {
+        display: inline-block; padding: 8px 14px; font-size: 13px; font-weight: 600;
+        border-radius: 10px; cursor: pointer; border: none;
+        background: var(--accent); color: #0f172a; text-decoration: none;
+      }
+      .btn.secondary { background: transparent; color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.5); }
+      .card.soon { opacity: 0.65; }
+      footer {
+        margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border);
+        font-size: 11.5px; color: var(--muted); line-height: 1.6; text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="avatar">MB</div>
+        <h1>Maël Bourider</h1>
+        <p class="role">Ingénieur énergie solaire — Lyon<br />Mes liens, mes outils et mes coups de cœur.</p>
+      </header>
+
+      <h2>💰 Argent & investissement</h2>
+      <p class="section-intro">
+        Les plateformes que j'utilise pour épargner et investir. Produits régulés,
+        mais investir comporte toujours un risque de perte en capital.
+      </p>
+
+      <a class="card" href="https://app.tokimo.eu/users/sign_up?referrer_code=Y5NH3KLODG" target="_blank" rel="noopener sponsored">
+        <div class="card-title">Tokimo</div>
+        <div class="card-desc">Crowdfunding immobilier régulé AMF, accessible dès 100 €. <strong>1 % offert</strong> sur ton premier investissement avec mon lien.</div>
+        <span class="badge">Lien de parrainage / affiliate link — commission pour moi</span>
+      </a>
+
+      <div class="card">
+        <div class="card-title">Fortuneo</div>
+        <div class="card-desc">Ma banque en ligne et mon PEA. À l'inscription, entre mon code de parrainage : <strong>13818991</strong></div>
+        <div class="btn-row">
+          <button class="btn" onclick="copierCode()">Copier le code</button>
+          <a class="btn secondary" href="https://www.fortuneo.fr" target="_blank" rel="noopener sponsored">Ouvrir fortuneo.fr ↗</a>
+        </div>
+        <span class="badge">Code de parrainage — avantage pour moi à l'inscription</span>
+      </div>
+
+      <a class="card" href="https://refnocode.trade.re/2c3m8m60" target="_blank" rel="noopener sponsored">
+        <div class="card-title">Trade Republic</div>
+        <div class="card-desc">Courtier en ligne : actions, ETF et épargne rémunérée. <strong>Bonus de bienvenue</strong> via mon lien d'invitation.</div>
+        <span class="badge">Lien de parrainage / affiliate link — commission pour moi</span>
+      </a>
+
+      <a class="card" href="https://linxea.mention-me.com/m/wa/eq3ru-b1454bba33" target="_blank" rel="noopener sponsored">
+        <div class="card-title">Linxea</div>
+        <div class="card-desc">Assurance-vie et PER en ligne, frais bas. <strong>50 € en carte cadeau</strong> pour toi à la souscription d'un premier contrat — et la même chose pour moi. Tout le monde y gagne !</div>
+        <span class="badge">Lien de parrainage / affiliate link — avantage pour moi</span>
+      </a>
+
+      <a class="card" href="https://team-planet.com/?ref=Z_nnRYbYudI" target="_blank" rel="noopener">
+        <div class="card-title">Team for the Planet 🌱</div>
+        <div class="card-desc">Le réseau d'actionnaires citoyens qui finance des innovations contre les gaz à effet de serre. Je suis moi-même actionnaire.</div>
+        <span class="badge green">Lien de parrainage — aucun avantage financier pour moi</span>
+      </a>
+
+      <h2>🧠 Développement personnel</h2>
+
+      <a class="card" href="https://app.paradox.io/pass/pxr_GC4TtEn2" target="_blank" rel="noopener sponsored">
+        <div class="card-title">Paradox</div>
+        <div class="card-desc">L'accompagnement en développement personnel dont je suis client. Avec mon lien : <strong>30 jours offerts</strong> sur Paradox OS, accès complet et sans engagement.</div>
+        <span class="badge">Lien de parrainage / affiliate link — 100 € pour moi si tu t'abonnes</span>
+      </a>
+
+      <h2>📊 Ressources</h2>
+
+      <div class="card soon">
+        <div class="card-title">Mon tableau de suivi de budget (Excel)</div>
+        <div class="card-desc">Celui que j'utilise chaque mois pour piloter mes finances. Bientôt disponible ici en téléchargement payant.</div>
+      </div>
+
+      <footer>
+        Transparence : les liens marqués « parrainage / affiliate » sont des liens affiliés.
+        Si vous vous inscrivez via ces liens ou avec mon code, je perçois une commission ou un avantage, sans surcoût pour vous.<br />
+        Investir comporte des risques : le capital n'est pas garanti. Ce site ne constitue pas un conseil en investissement.<br /><br />
+        Page personnelle — © 2026 Maël Bourider
+      </footer>
+    </main>
+    <script>
+      function copierCode() {
+        var code = "13818991";
+        var btn = document.querySelector("button.btn");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            btn.textContent = "Code copié ✓";
+            setTimeout(function () { btn.textContent = "Copier le code"; }, 2500);
+          });
+        } else {
+          var input = document.createElement("input");
+          document.body.appendChild(input);
+          input.value = code;
+          input.select();
+          document.execCommand("copy");
+          document.body.removeChild(input);
+          btn.textContent = "Code copié ✓";
+          setTimeout(function () { btn.textContent = "Copier le code"; }, 2500);
+        }
+      }
+    </script>
+  </body>
+</html>
